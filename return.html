@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Return Books | Book Haven</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --dark: #241710;
+    --brown: #3b281e;
+    --gold: #c49a65;
+    --cream: #f5eee3;
+    --white: #fffaf3;
+    --muted: #9c8876;
+    --border: #e7d8c5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    background: var(--dark);
+    color: white;
+    padding: 30px 20px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px 35px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--gold);
+    color: var(--dark);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.brand h2 {
+    font-family: 'Playfair Display', serif;
+    color: #f4dfc3;
+    font-size: 23px;
+}
+
+.menu-label {
+    color: #927d69;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 18px 12px 10px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 13px;
+    color: #c8b8a6;
+    text-decoration: none;
+    border-radius: 9px;
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #4b3427;
+    color: #e6bd88;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #49372a;
+    padding-top: 20px;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px 5%;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.breadcrumb strong {
+    color: var(--brown);
+}
+
+.date {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 260px;
+    border-radius: 17px;
+    background:
+        linear-gradient(90deg, rgba(35,22,15,.94), rgba(35,22,15,.55)),
+        url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1500")
+        center/cover;
+    padding: 45px;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.eyebrow {
+    color: #d6b17f;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #e5d7c7;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* CONTENT */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.panel {
+    background: var(--white);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 8px 20px #3b281e08;
+}
+
+.panel h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.panel-intro {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--brown);
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: var(--gold);
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: var(--brown);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #805b3b;
+}
+
+/* INFORMATION CARD */
+
+.info-card {
+    background: #efe1cd;
+    padding: 23px;
+    border-radius: 11px;
+    margin-bottom: 18px;
+}
+
+.info-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.info-card p {
+    font-size: 13px;
+    color: #806c5b;
+    line-height: 1.8;
+}
+
+.return-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.notice {
+    border-left: 3px solid var(--gold);
+    padding: 13px 15px;
+    background: #f8f0e5;
+    color: #806c5b;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* RECORDS */
+
+.records {
+    margin-top: 35px;
+}
+
+.records h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+th {
+    background: var(--brown);
+    color: white;
+}
+
+.status {
+    background: #efe1cd;
+    color: #795033;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status.returned {
+    background: #e1eddd;
+    color: #476b3d;
+}
+
+.return-btn {
+    width: auto;
+    padding: 8px 13px;
+    font-size: 11px;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 35px 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .brand {
+        padding-bottom: 15px;
+    }
+
+    .menu-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .sidebar a {
+        display: inline-block;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    .main {
+        padding: 20px 5%;
+    }
+
+    .hero {
+        padding: 28px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">📖</div>
+            <h2>Book Haven</h2>
+        </div>
+
+        <p class="menu-label">Main Menu</p>
+
+        <nav>
+            <a href="dashboard.html">⌂ Dashboard</a>
+            <a href="index.html">🏠 Home</a>
+            <a href="books.html">📚 Explore Books</a>
+            <a href="authors.html">✍️ Authors</a>
+            <a href="categories.html">▦ Categories</a>
+        </nav>
+
+        <p class="menu-label">Library Services</p>
+
+        <nav>
+            <a href="borrow.html">📥 Borrow Books</a>
+            <a href="return.html" class="active">📤 Return Books</a>
+            <a href="donate.html">🎁 Donate Books</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="login.html">↪ Log Out</a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <header class="topbar">
+            <div class="breadcrumb">
+                Book Haven / <strong>Return Books</strong>
+            </div>
+            <span class="date" id="todayDate"></span>
+        </header>
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+            <div class="hero-content">
+                <div class="eyebrow">LIBRARY SERVICES</div>
+                <h1>Return a Book.</h1>
+                <p>
+                    Every story has a return date.
+                    Complete your book return and make it available
+                    for another reader to enjoy.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- FORM AND INFORMATION -->
+
+        <section class="content-grid">
+
+            <div class="panel">
+
+                <h2>Book Return Form</h2>
+
+                <p class="panel-intro">
+                    Select your borrowing record and confirm the return.
+                </p>
+
+                <form id="returnForm">
+
+                    <div class="form-group">
+                        <label for="memberId">Member ID</label>
+                        <input
+                            type="text"
+                            id="memberId"
+                            placeholder="Enter member ID"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookSelect">Select Borrowed Book</label>
+                        <select id="bookSelect" required>
+                            <option value="">Select a book</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="returnDate">Return Date</label>
+                        <input type="date" id="returnDate" required>
+                    </div>
+
+                    <button type="submit">
+                        CONFIRM BOOK RETURN →
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="return-icon">📚</div>
+
+                <h2>Return & Reuse</h2>
+
+                <p class="panel-intro">
+                    Returning books on time helps keep the library
+                    collection available for everyone.
+                </p>
+
+                <div class="info-card">
+                    <h3>01. Select Your Book</h3>
+                    <p>Choose the book you previously borrowed.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>02. Confirm Return</h3>
+                    <p>Submit the form to update its borrowing status.</p>
+                </div>
+
+                <div class="notice">
+                    Note: This is a frontend demonstration.
+                    The records are stored in your browser for now.
+                    MySQL integration will be added later.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BORROWING RECORDS -->
+
+        <section class="records">
+
+            <h2>Borrowing History</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th>Member ID</th>
+                            <th>Book</th>
+                            <th>Borrow Date</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recordsBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            © 2026 Book Haven Library · Read • Return • Repeat
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+const today = new Date().toISOString().split("T")[0];
+
+document.getElementById("todayDate").textContent =
+    new Date().toLocaleDateString("en-PK", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+document.getElementById("returnDate").value = today;
+document.getElementById("returnDate").min = today;
+
+let records = [];
+
+async function loadRecords() {
+    const response = await fetch("http://localhost:8080/api/borrow");
+    records = await response.json();
+
+    displayRecords();
+    updateBookOptions();
+}
+
+function updateBookOptions() {
+    const select = document.getElementById("bookSelect");
+    const memberId = document.getElementById("memberId").value.trim();
+
+    select.innerHTML = '<option value="">Select a book</option>';
+
+    records.forEach(record => {
+        if (
+            record.status !== "Returned" &&
+            record.memberId.toLowerCase() === memberId.toLowerCase()
+        ) {
+            const option = document.createElement("option");
+            option.value = record.id;
+            option.textContent = record.book;
+            select.appendChild(option);
+        }
+    });
+}
+
+document.getElementById("memberId").addEventListener(
+    "input", updateBookOptions
+);
+
+function displayRecords() {
+    const body = document.getElementById("recordsBody");
+    body.innerHTML = "";
+
+    if (records.length === 0) {
+        body.innerHTML = `
+            <tr><td colspan="6" class="empty">
+            No borrowing records found.</td></tr>`;
+        return;
+    }
+
+    records.forEach(record => {
+        const row = document.createElement("tr");
+
+        [
+            record.member,
+            record.memberId,
+            record.book,
+            record.borrowDate,
+            record.dueDate
+        ].forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        const cell = document.createElement("td");
+        const badge = document.createElement("span");
+
+        badge.className = record.status === "Returned"
+            ? "status returned" : "status";
+
+        badge.textContent = record.status;
+        cell.appendChild(badge);
+        row.appendChild(cell);
+
+        body.appendChild(row);
+    });
+}
+
+document.getElementById("returnForm").addEventListener(
+    "submit", async function(event) {
+
+        event.preventDefault();
+
+        const id = document.getElementById("bookSelect").value;
+        const returnDate = document.getElementById("returnDate").value;
+
+        if (!id) {
+            alert("Please select a borrowed book.");
+            return;
+        }
+
+        const record = records.find(r => r.id == id);
+
+        if (returnDate < record.borrowDate) {
+            alert("Return date cannot be before borrow date.");
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/borrow/${id}/return`,
+                {
+                    method: "PUT",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({returnDate: returnDate})
+                }
+            );
+
+            if (response.ok) {
+                alert("Book returned successfully!");
+                document.getElementById("returnForm").reset();
+                document.getElementById("returnDate").value = today;
+                await loadRecords();
+            } else {
+                alert("Return failed!");
+            }
+        } catch (error) {
+            alert("Cannot connect to server!");
+        }
+    }
+);
+
+loadRecords();
+
+
+</script>
+
+</body>
+</html>

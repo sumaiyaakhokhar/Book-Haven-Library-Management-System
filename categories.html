@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Categories | Book Haven</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        /* HERO */
+
+        .category-hero {
+            padding: 100px 8%;
+            text-align: center;
+            background: linear-gradient(135deg, #39251c, #79583e);
+            color: #fff4e5;
+        }
+
+        .category-hero .section-tag {
+            color: #d8b47b;
+            letter-spacing: 4px;
+        }
+
+        .category-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 6vw, 65px);
+            margin: 20px 0;
+        }
+
+        .category-hero h1 em {
+            color: #d8b47b;
+        }
+
+        .category-hero p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+            color: #eadbc9;
+        }
+
+
+        /* CATEGORY SECTION */
+
+        .categories-section {
+            padding: 80px 8%;
+            background: #f8f3eb;
+        }
+
+        .categories-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .categories-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #432d21;
+            margin-top: 12px;
+        }
+
+        .categories-heading h2 em {
+            color: #a4774f;
+        }
+
+        .categories-heading p {
+            color: #806c5c;
+            margin-top: 12px;
+        }
+
+
+        /* CATEGORY GRID */
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .category-card {
+            position: relative;
+            height: 350px;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #493023;
+            box-shadow: 0 10px 25px rgba(50, 30, 20, 0.12);
+            transition: 0.35s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-9px);
+            box-shadow: 0 18px 35px rgba(50, 30, 20, 0.2);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s ease;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .category-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(35, 20, 13, 0.95),
+                rgba(35, 20, 13, 0.05)
+            );
+
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+            color: white;
+        }
+
+        .category-overlay span {
+            color: #d8b47b;
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .category-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            margin: 10px 0;
+        }
+
+        .category-overlay p {
+            color: #eadbc9;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .category-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #e4c18d;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .category-link:hover {
+            color: white;
+        }
+
+
+        /* FEATURE BANNER */
+
+        .category-banner {
+            margin: 0 8% 80px;
+            padding: 65px 30px;
+            border-radius: 15px;
+            text-align: center;
+            background: #493023;
+            color: #fff4e5;
+        }
+
+        .category-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+        }
+
+        .category-banner h2 em {
+            color: #d8b47b;
+        }
+
+        .category-banner p {
+            color: #e4d2bd;
+            margin: 15px auto 25px;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        .category-banner a {
+            display: inline-block;
+            padding: 13px 25px;
+            background: #d8b47b;
+            color: #39251c;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .category-banner a:hover {
+            background: #f0d5a9;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .categories-section {
+                padding: 55px 6%;
+            }
+
+            .category-banner {
+                margin: 0 6% 55px;
+            }
+
+            .categories-heading h2 {
+                font-size: 32px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            <span>✦</span> BOOK HAVEN
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="books.html">Explore Books</a>
+            <a href="authors.html">Authors</a>
+            <a href="categories.html" class="active">Categories</a>
+            <a href="index.html#about">About</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="login.html" class="login">Login</a>
+            <a href="signup.html" class="signup">Join Us ↗</a>
+        </div>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="category-hero">
+
+        <span class="section-tag">EXPLORE YOUR INTERESTS</span>
+
+        <h1>Find your next <em>world.</em></h1>
+
+        <p>
+            From timeless Urdu novels to technology, history,
+            geography and knowledge. There is something
+            interesting waiting for every curious reader.
+        </p>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+
+    <section class="categories-section">
+
+        <div class="categories-heading">
+
+            <span class="section-tag">THE BOOK COLLECTION</span>
+
+            <h2>Explore by <em>category.</em></h2>
+
+            <p>
+                Choose a collection and discover something new.
+            </p>
+
+        </div>
+
+
+        <div class="category-grid">
+
+
+            <!-- URDU NOVELS -->
+
+            <article class="category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=900"
+                    alt="Urdu novels and literature">
+
+                <div class="category-overlay">
+
+                    <span>01 · LITERATURE</span>
+
+                    <h3>Urdu Novels</h3>
+
+                    <p>
+                        Discover beautiful stories, emotions
+                        and unforgettable characters.
+                    </p>
+
+                    <a href="books.html?category=urdu-novels"
+                       class="category-link">
+                        Explore Novels ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- ISLAMIC BOOKS -->
+
+            <article class="category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=900"
+                    alt="Islamic books and Quran">
+
+                <div class="category-overlay">
+
+                    <span>02 · KNOWLEDGE</span>
+
+                    <h3>Islamic Books</h3>
+
+                    <p>
+                        Explore Islamic knowledge, Seerah,
+                        spirituality and meaningful learning.
+                    </p>
+
+                    <a href="books.html?category=islamic"
+                       class="category-link">
+                        Explore Collection ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- HISTORY -->
+
+            <article class="category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=900"
+                    alt="Historical books and ancient history">
+
+                <div class="category-overlay">
+
+                    <span>03 · THE PAST</span>
+
+                    <h3>History</h3>
+
+                    <p>
+                        Travel through ancient civilizations,
+                        historical events and world cultures.
+                    </p>
+
+                    <a href="books.html?category=history"
+                       class="category-link">
+                        Explore History ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- GEOGRAPHY -->
+
+            <article class="category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1524666041070-9a8767b76b3a?w=900"
+                    alt="World map and geography">
+
+                <div class="category-overlay">
+
+                    <span>04 · OUR PLANET</span>
+
+                    <h3>Geography</h3>
+
+                    <p>
+                        Discover countries, maps, mountains,
+                        oceans and our beautiful planet.
+                    </p>
+
+                    <a href="books.html?category=geography"
+                       class="category-link">
+                        Explore Geography ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- COMPUTER SCIENCE -->
+
+            <article class="category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900"
+                    alt="Computer science technology">
+
+                <div class="category-overlay">
+
+                    <span>05 · TECHNOLOGY</span>
+
+                    <h3>Computer Science</h3>
+
+                    <p>
+                        Learn programming, algorithms,
+                        databases and software development.
+                    </p>
+
+                    <a href="books.html?category=computer-science"
+                       class="category-link">
+                        Explore CS ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- INFORMATION TECHNOLOGY -->
+
+            <article class="category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900"
+                    alt="Information technology and computers">
+
+                <div class="category-overlay">
+
+                    <span>06 · DIGITAL WORLD</span>
+
+                    <h3>Information Technology</h3>
+
+                    <p>
+                        Explore networking, cybersecurity,
+                        cloud computing and IT systems.
+                    </p>
+
+                    <a href="books.html?category=it"
+                       class="category-link">
+                        Explore IT ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- ENGLISH LITERATURE -->
+
+            <article class="category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=900"
+                    alt="English literature books">
+
+                <div class="category-overlay">
+
+                    <span>07 · CLASSICS</span>
+
+                    <h3>English Literature</h3>
+
+                    <p>
+                        Read classic novels, poetry,
+                        famous writers and literary masterpieces.
+                    </p>
+
+                    <a href="books.html?category=english"
+                       class="category-link">
+                        Explore Literature ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- FICTION -->
+
+            <article class="category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=900"
+                    alt="Fiction and fantasy books">
+
+                <div class="category-overlay">
+
+                    <span>08 · IMAGINATION</span>
+
+                    <h3>Fiction & Fantasy</h3>
+
+                    <p>
+                        Enter imaginative worlds filled with
+                        adventure, mystery and creativity.
+                    </p>
+
+                    <a href="books.html?category=fiction"
+                       class="category-link">
+                        Explore Fiction ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- SELF DEVELOPMENT -->
+
+            <article class="category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=900"
+                    alt="Self development and learning">
+
+                <div class="category-overlay">
+
+                    <span>09 · PERSONAL GROWTH</span>
+
+                    <h3>Self Development</h3>
+
+                    <p>
+                        Discover books about habits,
+                        productivity, learning and creativity.
+                    </p>
+
+                    <a href="books.html?category=fiction"
+                       class="category-link">
+                        Explore Books ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- BANNER -->
+
+    <section class="category-banner">
+
+        <h2>Every reader has a <em>story.</em></h2>
+
+        <p>
+            Browse our complete collection and find
+            the book that speaks to your curiosity.
+        </p>
+
+        <a href="books.html">
+            Browse All Books ↗
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-top">
+
+            <div>
+
+                <a href="index.html" class="logo">
+                    ✦ BOOK HAVEN
+                </a>
+
+                <p>
+                    A little world made of stories and knowledge.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="index.html">Home</a>
+                <a href="books.html">Books</a>
+                <a href="authors.html">Authors</a>
+                <a href="signup.html">Join Us</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>© 2026 Book Haven. All Rights Reserved.</p>
+
+            <p>Made for the love of books ♡</p>
+
+        </div>
+
+    </footer>
+
+
+</body>
+</html>

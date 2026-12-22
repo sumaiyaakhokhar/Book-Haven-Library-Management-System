@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Books | Book Haven</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        .catalog-grid .book-card img {
+            width: 100%;
+            height: 310px;
+            object-fit: contain;
+            object-position: center;
+            background: #f4eee5;
+            padding: 12px;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 600px) {
+            .catalog-grid .book-card img {
+                height: 260px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            <span>✦</span> BOOK HAVEN
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="books.html" class="active">Explore Books</a>
+            <a href="authors.html">Authors</a>
+            <a href="categories.html">Categories</a>
+            <a href="index.html#about">About</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="login.html" class="login">Login</a>
+            <a href="signup.html" class="signup">Join Us ↗</a>
+        </div>
+
+    </header>
+
+
+    <!-- PAGE HERO -->
+    <section class="catalog-hero">
+
+        <span class="section-tag">THE BOOK HAVEN COLLECTION</span>
+
+        <h1>Every book has <em>a world inside.</em></h1>
+
+        <p>
+            From Urdu literature to Islamic knowledge,
+            discover something beautiful to read.
+        </p>
+
+    </section>
+
+
+    <!-- BOOK COLLECTION -->
+    <section class="catalog-section">
+
+        <div class="catalog-heading">
+
+            <div>
+                <span class="section-tag">YOUR NEXT READ</span>
+                <h2>Explore the <em>collection.</em></h2>
+            </div>
+
+            <p id="book-count">Showing all books</p>
+
+        </div>
+
+
+        <!-- FILTER BUTTONS -->
+        <div class="book-filters">
+
+            <button class="filter-btn active" data-filter="all">
+                All Books
+            </button>
+
+            <button class="filter-btn" data-filter="urdu-novels">
+                Urdu Novels
+            </button>
+
+            <button class="filter-btn" data-filter="islamic">
+                Islamic Books
+            </button>
+
+            <button class="filter-btn" data-filter="fiction">
+                Fiction
+            </button>
+            <button onclick="filterBooks('computer-science')">
+    Computer Science
+</button>
+<button onclick="filterBooks('english')">
+    English Novels
+</button> where add it
+            <button class="filter-btn" data-filter="computer-science">
+                Computer Science
+            </button>
+
+        </div>
+
+
+        <!-- BOOK GRID -->
+        <div class="books-grid catalog-grid" id="catalog-grid">
+
+           <!-- ================= ENGLISH NOVELS ================= -->
+
+<article class="book-card" data-category="english">
+    <img src="https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg"
+         alt="Pride and Prejudice">
+    <h3>Pride and Prejudice</h3>
+    <p>Jane Austen</p>
+    <span>English Novel</span>
+</article>
+
+<article class="book-card" data-category="english">
+    <img src="https://covers.openlibrary.org/b/isbn/9780061122415-L.jpg"
+         alt="The Alchemist">
+    <h3>The Alchemist</h3>
+    <p>Paulo Coelho</p>
+    <span>English Novel</span>
+</article>
+
+<article class="book-card" data-category="english">
+    <img src="https://covers.openlibrary.org/b/isbn/9780141439556-L.jpg"
+         alt="Jane Eyre">
+    <h3>Jane Eyre</h3>
+    <p>Charlotte Brontë</p>
+    <span>English Novel</span>
+</article>
+
+<article class="book-card" data-category="english">
+    <img src="https://covers.openlibrary.org/b/isbn/9780141439600-L.jpg"
+         alt="Wuthering Heights">
+    <h3>Wuthering Heights</h3>
+    <p>Emily Brontë</p>
+    <span>English Novel</span>
+</article>
+
+<article class="book-card" data-category="english">
+    <img src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+         alt="1984">
+    <h3>1984</h3>
+    <p>George Orwell</p>
+    <span>English Novel</span>
+</article>
+
+<article class="book-card" data-category="english">
+    <img src="https://covers.openlibrary.org/b/isbn/9780141439563-L.jpg"
+         alt="Oliver Twist">
+    <h3>Oliver Twist</h3>
+    <p>Charles Dickens</p>
+    <span>English Novel</span>
+</article>
+
+<article class="book-card" data-category="english">
+    <img src="https://covers.openlibrary.org/b/isbn/9780142437230-L.jpg"
+         alt="The Great Gatsby">
+    <h3>The Great Gatsby</h3>
+    <p>F. Scott Fitzgerald</p>
+    <span>English Novel</span>
+</article>
+
+<article class="book-card" data-category="english">
+    <img src="https://covers.openlibrary.org/b/isbn/9780060850524-L.jpg"
+         alt="Brave New World">
+    <h3>Brave New World</h3>
+    <p>Aldous Huxley</p>
+    <span>English Novel</span>
+</article>
+
+<article class="book-card" data-category="english">
+    <img src="https://covers.openlibrary.org/b/isbn/9780140449136-L.jpg"
+         alt="Crime and Punishment">
+    <h3>Crime and Punishment</h3>
+    <p>Fyodor Dostoevsky</p>
+    <span>English Novel</span>
+</article>
+
+<article class="book-card" data-category="english">
+    <img src="https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg"
+         alt="The Book Thief">
+    <h3>The Book Thief</h3>
+    <p>Markus Zusak</p>
+    <span>English Novel</span>
+</article> 
+
+
+            <!-- ================= URDU NOVELS ================= -->
+
+            <article class="book-card" data-category="urdu-novels">
+
+                <img
+                    src="https://onlinebooksoutlet.com/cdn/shop/products/peer-e-kamil-urdu-novel-price-pakistan.webp?v=1783963594&width=533"
+                    alt="Peer-e-Kamil book cover">
+
+                <div class="book-details">
+
+                    <span>URDU FICTION</span>
+
+                    <h3>Peer-e-Kamil</h3>
+
+                    <p>Umera Ahmed</p>
+
+                    <p class="urdu-title" lang="ur" dir="rtl">
+                        پیر کامل
+                    </p>
+
+                    <a href="#" class="book-link">
+                        Book Details ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="book-card" data-category="urdu-novels">
+
+                <img
+                    src="https://onlinebooksoutlet.com/cdn/shop/files/Jannat-Kay-Pattay-_D8_AC_D9_86_D8_AA-_DA_A9_DB_92-_D9_BE_D8_AA_DB_92by-Nemrah-Ahmed_3dc2e623-8bc1-4527-be15-7e544e4526b8.jpg?v=1748527359&width=533"
+                    alt="Jannat Kay Pattay book cover">
+
+                <div class="book-details">
+
+                    <span>URDU FICTION</span>
+
+                    <h3>Jannat Kay Pattay</h3>
+
+                    <p>Nimra Ahmed</p>
+
+                    <p class="urdu-title" lang="ur" dir="rtl">
+                        جنت کے پتے
+                    </p>
+
+                    <a href="#" class="book-link">
+                        Book Details ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="book-card" data-category="urdu-novels">
+
+                <img
+                    src="https://decipherbookstore.com/media/covers/287/4dcf94fcdcd7-detail.webp"
+                    alt="Raja Gidh book cover">
+
+                <div class="book-details">
+
+                    <span>URDU LITERATURE</span>
+
+                    <h3>Raja Gidh</h3>
+
+                    <p>Bano Qudsia</p>
+
+                    <p class="urdu-title" lang="ur" dir="rtl">
+                        راجہ گدھ
+                    </p>
+
+                    <a href="#" class="book-link">
+                        Book Details ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="book-card" data-category="urdu-novels">
+
+                <img
+                    src="https://onlinebooksoutlet.com/cdn/shop/products/D8_A2_D8_A8_D9_90-_D8_AD_DB_8C_D8_A7_D8_AA-Aab-e-Hayat-Peer-e-Kamil-2-by-Umera-Ahmed.jpg?v=1748525786&width=533"
+                    alt="Aab-e-Hayat book cover">
+
+                <div class="book-details">
+
+                    <span>URDU FICTION</span>
+
+                    <h3>Aab-e-Hayat</h3>
+
+                    <p>Umera Ahmed</p>
+
+                    <p class="urdu-title" lang="ur" dir="rtl">
+                        آبِ حیات
+                    </p>
+
+                    <a href="#" class="book-link">
+                        Book Details ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="book-card" data-category="urdu-novels">
+
+                <img
+                    src="https://onlinebooksoutlet.com/cdn/shop/products/Mushaf-_D9_85_D8_B5_D8_AD_D9_81-by-Nemrah-Ahmed.jpg?v=1748527009&width=533"
+                    alt="Mushaf book cover">
+
+                <div class="book-details">
+
+                    <span>URDU FICTION</span>
+
+                    <h3>Mushaf</h3>
+
+                    <p>Nimra Ahmed</p>
+
+                    <p class="urdu-title" lang="ur" dir="rtl">
+                        مصحف
+                    </p>
+
+                    <a href="#" class="book-link">
+                        Book Details ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="book-card" data-category="urdu-novels">
+
+                <img
+                    src="https://maktabaquddusia.com/cdn/shop/files/NAMAL.png?v=1779267155&width=1200"
+                    alt="Namal book cover">
+
+                <div class="book-details">
+
+                    <span>URDU FICTION</span>
+
+                    <h3>Namal</h3>
+
+                    <p>Nimra Ahmed</p>
+
+                    <p class="urdu-title" lang="ur" dir="rtl">
+                        نمل
+                    </p>
+
+                    <a href="#" class="book-link">
+                        Book Details ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ================= ISLAMIC BOOKS ================= -->
+
+            <article class="book-card" data-category="islamic">
+
+                <img
+                    src="https://onlinebooksoutlet.com/cdn/shop/files/the-sealed-nectar-buy-online-OnilneBooksOutlet_03a60201-45d6-4ac1-a3d6-3dda8a532096.jpg?v=1748529155&width=533"
+                    alt="The Sealed Nectar book cover">
+
+                <div class="book-details">
+
+                    <span>SEERAH & BIOGRAPHY</span>
+
+                    <h3>The Sealed Nectar</h3>
+
+                    <p>Safi-ur-Rahman Al-Mubarakpuri</p>
+
+                    <a href="#" class="book-link">
+                        Book Details ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="book-card" data-category="islamic">
+
+                <img
+                    src="https://covers.openlibrary.org/b/isbn/9789960717128-L.jpg"
+                    alt="The Noble Quran cover">
+
+                <div class="book-details">
+
+                    <span>ISLAMIC KNOWLEDGE</span>
+
+                    <h3>The Noble Qur'an</h3>
+
+                    <p>Qur'an collection</p>
+
+                    <a href="#" class="book-link">
+                        Book Details ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="book-card" data-category="islamic">
+
+                <img
+                    src="https://covers.openlibrary.org/b/isbn/9789960717128-L.jpg"
+                    alt="Fortress of the Muslim book cover">
+
+                <div class="book-details">
+
+                    <span>DUAS & REMEMBRANCE</span>
+
+                    <h3>Fortress of the Muslim</h3>
+
+                    <p>Sa'id ibn Ali ibn Wahf al-Qahtani</p>
+
+                    <a href="#" class="book-link">
+                        Book Details ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ================= FICTION ================= -->
+
+            <article class="book-card" data-category="fiction">
+
+                <img
+                    src="https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg"
+                    alt="The Alchemist book cover">
+
+                <div class="book-details">
+
+                    <span>FICTION</span>
+
+                    <h3>The Alchemist</h3>
+
+                    <p>Paulo Coelho</p>
+
+                    <a href="#" class="book-link">
+                        Book Details ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="book-card" data-category="fiction">
+
+                <img
+                    src="https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg"
+                    alt="Atomic Habits book cover">
+
+                <div class="book-details">
+
+                    <span>SELF DEVELOPMENT</span>
+
+                    <h3>Atomic Habits</h3>
+
+                    <p>James Clear</p>
+
+                    <a href="#" class="book-link">
+                        Book Details ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ================= COMPUTER SCIENCE ================= -->
+
+            <article class="book-card" data-category="computer-science">
+
+                <img
+                    src="https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg"
+                    alt="Clean Code book cover">
+
+                <div class="book-details">
+
+                    <span>COMPUTER SCIENCE</span>
+
+                    <h3>Clean Code</h3>
+
+                    <p>Robert C. Martin</p>
+
+                    <a href="#" class="book-link">
+                        Book Details ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="book-card" data-category="computer-science">
+
+                <img
+                    src="https://covers.openlibrary.org/b/isbn/9781593275846-L.jpg"
+                    alt="Eloquent JavaScript book cover">
+
+                <div class="book-details">
+
+                    <span>PROGRAMMING</span>
+
+                    <h3>Eloquent JavaScript</h3>
+
+                    <p>Marijn Haverbeke</p>
+
+                    <a href="#" class="book-link">
+                        Book Details ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-top">
+
+            <div>
+                <a href="index.html" class="logo">
+                    ✦ BOOK HAVEN
+                </a>
+
+                <p>
+                    A little world made of stories and knowledge.
+                </p>
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="index.html">Home</a>
+
+                <a href="books.html">Books</a>
+
+                <a href="authors.html">Authors</a>
+
+                <a href="signup.html">Join Us</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>© 2026 Book Haven. All Rights Reserved.</p>
+
+            <p>Made for the love of books ♡</p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- ================= FILTER JAVASCRIPT ================= -->
+
+    <script>
+
+const grid = document.getElementById("catalog-grid");
+const bookCount = document.getElementById("book-count");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const searchInput = document.getElementById("bookSearch");
+
+let allBooks = [];
+let selectedCategory = "all";
+let searchValue = "";
+
+function normalizeCategory(category) {
+    return String(category || "")
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+}
+
+function showBooks() {
+
+    let filteredBooks = allBooks.filter(book => {
+
+        const category = normalizeCategory(book.category);
+
+        const categoryMatch =
+            selectedCategory === "all" ||
+            category === selectedCategory ||
+            category.startsWith(selectedCategory) ||
+            selectedCategory.startsWith(category);
+
+        const searchMatch =
+            (book.title || "").toLowerCase().includes(searchValue) ||
+            (book.author || "").toLowerCase().includes(searchValue);
+
+        return categoryMatch && searchMatch;
+    });
+
+    grid.innerHTML = "";
+
+    filteredBooks.forEach(book => {
+
+        const card = document.createElement("article");
+
+        card.className = "book-card";
+        card.dataset.category = normalizeCategory(book.category);
+
+        card.innerHTML = `
+            <img src="${book.imageUrl || 'https://placehold.co/300x400?text=Book'}"
+                 alt="${book.title}">
+
+            <div class="book-details">
+                <span>${book.category || "BOOK"}</span>
+                <h3>${book.title || "Untitled"}</h3>
+                <p>${book.author || "Unknown Author"}</p>
+            </div>
+        `;
+
+        grid.appendChild(card);
+    });
+
+    if (bookCount) {
+        bookCount.textContent = "Showing " + filteredBooks.length + " books";
+    }
+}
+
+async function loadBooks() {
+
+    try {
+
+        const response = await fetch("http://localhost:8080/api/books");
+
+        if (!response.ok) {
+            throw new Error("Books could not be loaded");
+        }
+
+        allBooks = await response.json();
+
+        showBooks();
+
+        console.log("Books loaded successfully!");
+
+    } catch (error) {
+
+        console.log(error);
+        grid.innerHTML = "<p>Unable to load books. Please try again.</p>";
+
+    }
+}
+
+// Category buttons
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        selectedCategory = button.dataset.filter;
+
+        showBooks();
+    });
+});
+
+// Search
+
+if (searchInput) {
+
+    searchInput.addEventListener("input", () => {
+
+        searchValue = searchInput.value.toLowerCase().trim();
+
+        showBooks();
+    });
+}
+
+// Homepage category selection
+
+const params = new URLSearchParams(window.location.search);
+const requestedCategory = params.get("category");
+
+const matchingButton = document.querySelector(
+    '.filter-btn[data-filter="' + requestedCategory + '"]'
+);
+
+if (matchingButton) {
+    matchingButton.click();
+}
+
+loadBooks();
+
+
+    </script>
+
+</body>
+</html>

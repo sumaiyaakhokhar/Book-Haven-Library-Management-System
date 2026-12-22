@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrow Books | Book Haven</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background: #f5eee3;
+            color: #3b261c;
+        }
+
+        nav {
+            background: #382319;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #e4bd88;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #f7ead8;
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #d5a66d;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 20px;
+            background:
+                linear-gradient(rgba(43, 27, 19, .78), rgba(43, 27, 19, .78)),
+                url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1600")
+                center/cover;
+            color: #fff1df;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #e8d2b5;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1100px;
+            margin: 45px auto;
+        }
+
+        .section-title {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            color: #806c5b;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .borrow-card {
+            background: #fffaf3;
+            padding: 35px;
+            border-radius: 14px;
+            border: 1px solid #e3c9a8;
+            box-shadow: 0 8px 25px rgba(55, 35, 23, .08);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 9px;
+            font-size: 15px;
+        }
+
+        input, select {
+            padding: 13px;
+            border: 1px solid #d6b995;
+            border-radius: 7px;
+            background: #fff;
+            font-size: 15px;
+            color: #3b261c;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #895b37;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .submit-btn {
+            background: #563522;
+            color: #fff2df;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: .3s;
+        }
+
+        .submit-btn:hover {
+            background: #8b603c;
+        }
+
+        .records-section {
+            margin-top: 55px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            background: #fffaf3;
+            border-radius: 12px;
+            border: 1px solid #e3c9a8;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #eadbc8;
+        }
+
+        th {
+            background: #563522;
+            color: #fff1df;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        .status {
+            background: #e6f0df;
+            color: #41613a;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #806c5b;
+        }
+
+        footer {
+            background: #382319;
+            color: #e8d2b5;
+            text-align: center;
+            padding: 25px;
+            margin-top: 70px;
+        }
+
+        @media(max-width: 700px) {
+            nav {
+                justify-content: center;
+            }
+
+            nav a {
+                margin: 7px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .borrow-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">📚 Book Haven</div>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="books.html">Books</a>
+            <a href="authors.html">Authors</a>
+            <a href="categories.html">Categories</a>
+            <a href="borrow.html">Borrow</a>
+            <a href="return.html">Return</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Borrow a Book</h1>
+        <p>Choose your next read and enjoy your library journey.</p>
+    </section>
+
+    <main class="container">
+
+        <h2 class="section-title">Borrowing Form</h2>
+        <p class="intro">
+            Fill in the information below to create a borrowing record.
+            Please enter sample details while testing this project.
+        </p>
+
+        <div class="borrow-card">
+
+            <form id="borrowForm">
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="memberName">Member Name</label>
+                        <input
+                            type="text"
+                            id="memberName"
+                            placeholder="Enter member name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memberId">Member ID</label>
+                        <input
+                            type="text"
+                            id="memberId"
+                            placeholder="Example: BH-001"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookName">Select Book</label>
+                        <select id="bookName" required>
+                            <option value="">Choose a book</option>
+                            <option>Peer-e-Kamil</option>
+                            <option>Jannat Kay Pattay</option>
+                            <option>Raja Gidh</option>
+                            <option>Aab-e-Hayat</option>
+                            <option>Mushaf</option>
+                            <option>Namal</option>
+                            <option>The Sealed Nectar</option>
+                            <option>The Noble Qur'an</option>
+                            <option>The Alchemist</option>
+                            <option>Atomic Habits</option>
+                            <option>Clean Code</option>
+                            <option>Eloquent JavaScript</option>
+                            <option>Computer Networking</option>
+                            <option>Sapiens</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="borrowDate">Borrow Date</label>
+                        <input type="date" id="borrowDate" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="dueDate">Return Due Date</label>
+                        <input type="date" id="dueDate" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <button type="submit" class="submit-btn">
+                            + Confirm Borrow
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+
+        </div>
+
+        <section class="records-section">
+
+            <h2 class="section-title">Borrowing Records</h2>
+            <p class="intro">
+                A list of books currently borrowed by library members.
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th>Member ID</th>
+                            <th>Book Name</th>
+                            <th>Borrow Date</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="borrowRecords">
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                No borrowing records yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Book Haven Library | A World of Stories</p>
+    </footer>
+
+    <script>
+    
+const borrowForm = document.getElementById("borrowForm");
+const recordsTable = document.getElementById("borrowRecords");
+
+const today = new Date().toISOString().split("T")[0];
+
+document.getElementById("borrowDate").value = today;
+document.getElementById("borrowDate").min = today;
+document.getElementById("dueDate").min = today;
+
+async function displayRecords() {
+    const response = await fetch("http://localhost:8080/api/borrow");
+    const records = await response.json();
+
+    recordsTable.innerHTML = "";
+
+    if (records.length === 0) {
+        recordsTable.innerHTML =
+            '<tr><td colspan="6" class="empty-message">No borrowing records yet.</td></tr>';
+        return;
+    }
+
+    records.forEach(record => {
+        recordsTable.innerHTML += `
+            <tr>
+                <td>${record.member}</td>
+                <td>${record.memberId}</td>
+                <td>${record.book}</td>
+                <td>${record.borrowDate}</td>
+                <td>${record.dueDate}</td>
+                <td><span class="status">${record.status}</span></td>
+            </tr>
+        `;
+    });
+}
+
+borrowForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const record = {
+        member: document.getElementById("memberName").value.trim(),
+        memberId: document.getElementById("memberId").value.trim(),
+        book: document.getElementById("bookName").value,
+        borrowDate: document.getElementById("borrowDate").value,
+        dueDate: document.getElementById("dueDate").value
+    };
+
+    if (record.dueDate <= record.borrowDate) {
+        alert("Due date must be after borrow date.");
+        return;
+    }
+
+    try {
+        const response = await fetch("http://localhost:8080/api/borrow", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(record)
+        });
+
+        if (response.ok) {
+            alert("Book borrowed successfully!");
+            borrowForm.reset();
+            document.getElementById("borrowDate").value = today;
+            await displayRecords();
+        } else {
+            alert("Borrowing failed!");
+        }
+
+    } catch (error) {
+        alert("Cannot connect to server!");
+    }
+});
+
+displayRecords();
+</script>
+
+
+</body>
+</html>

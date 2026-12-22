@@ -1,0 +1,444 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up | Book Haven</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    background: #f8f2e9;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* LEFT SIDE */
+.visual-panel {
+    width: 45%;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(35,22,15,.55), rgba(35,22,15,.85)),
+        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=85');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+    color: white;
+}
+
+.visual-content {
+    max-width: 430px;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    color: #d4b17c;
+    font-size: 34px;
+    margin-bottom: 55px;
+}
+
+.visual-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.visual-content p {
+    color: #e8ddd1;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.gold-line {
+    width: 65px;
+    height: 3px;
+    background: #c49a62;
+    margin: 25px 0;
+}
+
+.quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #e6cda8;
+    font-size: 19px;
+}
+
+/* RIGHT SIDE */
+.form-panel {
+    width: 55%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 30px;
+}
+
+.signup-box {
+    width: 100%;
+    max-width: 440px;
+}
+
+.top-label {
+    color: #b88958;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.signup-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: #302017;
+    margin: 12px 0 8px;
+}
+
+.description {
+    color: #8a7766;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #49372b;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e3d6c7;
+    background: #fffdf9;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    color: #302017;
+    transition: .3s;
+}
+
+.form-group input:focus {
+    border-color: #b88958;
+    box-shadow: 0 0 0 3px rgba(184,137,88,.12);
+}
+
+.password-note {
+    font-size: 11px;
+    color: #917c69;
+    margin-top: 6px;
+}
+
+.terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 20px 0;
+    color: #796858;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.terms input {
+    margin-top: 3px;
+    accent-color: #8c603a;
+}
+
+.terms a {
+    color: #9b6e42;
+    text-decoration: none;
+}
+
+.signup-btn {
+    width: 100%;
+    padding: 16px;
+    background: #302017;
+    color: #d4b17c;
+    border: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.signup-btn:hover {
+    background: #a77a4e;
+    color: white;
+}
+
+.login-link {
+    text-align: center;
+    color: #8a7766;
+    font-size: 13px;
+    margin-top: 24px;
+}
+
+.login-link a {
+    color: #986b40;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: #9b8a7a;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.back-home:hover,
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+.message {
+    display: none;
+    padding: 12px;
+    margin-bottom: 17px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.message.error {
+    display: block;
+    background: #f8e8e3;
+    color: #8a3327;
+}
+
+.message.success {
+    display: block;
+    background: #e9f1e6;
+    color: #365b35;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .visual-panel {
+        width: 38%;
+    }
+
+    .form-panel {
+        width: 62%;
+    }
+
+    .visual-content h1 {
+        font-size: 39px;
+    }
+}
+
+@media(max-width: 650px) {
+    body {
+        display: block;
+    }
+
+    .visual-panel {
+        width: 100%;
+        min-height: 260px;
+        padding: 35px 25px;
+    }
+
+    .visual-content {
+        max-width: 100%;
+    }
+
+    .logo {
+        font-size: 27px;
+        margin-bottom: 20px;
+    }
+
+    .visual-content h1 {
+        font-size: 34px;
+    }
+
+    .visual-content p,
+    .quote {
+        font-size: 13px;
+    }
+
+    .form-panel {
+        width: 100%;
+        padding: 45px 22px;
+    }
+
+    .signup-box h2 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section class="visual-panel">
+    <div class="visual-content">
+        <div class="logo">Book Haven.</div>
+
+        <h1>Every Reader Has a Story.</h1>
+
+        <div class="gold-line"></div>
+
+        <p>
+            Become part of a community that celebrates books,
+            knowledge and imagination. Create your account
+            and begin your reading journey with us.
+        </p>
+
+        <br>
+
+        <div class="quote">
+            "A new chapter begins with a single page."
+        </div>
+    </div>
+</section>
+
+<section class="form-panel">
+    <div class="signup-box">
+
+        <span class="top-label">Join Our Library Community</span>
+
+        <h2>Create Account</h2>
+
+        <p class="description">
+            Fill in your details to become a Book Haven member.
+        </p>
+
+        <div id="message" class="message"></div>
+
+        <form id="signupForm">
+
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName"
+                       placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                       placeholder="Enter your email address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="memberId">Student / Member ID</label>
+                <input type="text" id="memberId"
+                       placeholder="Enter your member ID" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Create Password</label>
+                <input type="password" id="password"
+                       placeholder="Create a password" required minlength="8">
+                <p class="password-note">Use at least 8 characters.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                       placeholder="Enter your password again" required>
+            </div>
+
+            <label class="terms">
+                <input type="checkbox" id="terms" required>
+                <span>I agree to the library's terms and conditions.</span>
+            </label>
+
+            <button type="submit" class="signup-btn">
+                CREATE MY ACCOUNT →
+            </button>
+
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+
+        <a href="index.html" class="back-home">← Back to Home</a>
+
+    </div>
+</section>
+
+<script>
+
+document.getElementById("signupForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const fullName = document.getElementById("fullName").value;
+    const email = document.getElementById("email").value;
+    const memberId = document.getElementById("memberId").value;
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const message = document.getElementById("message");
+
+    message.className = "message";
+    message.textContent = "";
+
+    if (password.length < 8) {
+        message.textContent = "Password must contain at least 8 characters.";
+        message.classList.add("error");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        message.textContent = "Passwords do not match.";
+        message.classList.add("error");
+        return;
+    }
+
+    try {
+        const response = await fetch("http://localhost:8080/api/users/signup", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                fullName: fullName,
+                email: email,
+                memberId: memberId,
+                password: password
+            })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            message.textContent = "Account created successfully! You can now login.";
+            message.classList.add("success");
+            document.getElementById("signupForm").reset();
+        } else {
+            message.textContent = data.message || "Signup failed.";
+            message.classList.add("error");
+        }
+
+    } catch (error) {
+        message.textContent = "Cannot connect to server. Please try again.";
+        message.classList.add("error");
+    }
+});
+</script>
+</body>
+</html>
+
+```

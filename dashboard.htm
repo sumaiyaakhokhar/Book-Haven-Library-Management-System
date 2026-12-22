@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Haven | Library Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --dark: #241710;
+    --brown: #3b281e;
+    --brown-light: #654631;
+    --gold: #c49a65;
+    --cream: #f5eee3;
+    --white: #fffaf3;
+    --muted: #9c8876;
+    --border: #e7d8c5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+/* MAIN LAYOUT */
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    background: var(--dark);
+    color: var(--white);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px 35px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--gold);
+    color: var(--dark);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.brand h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: #f4dfc3;
+}
+
+.menu-label {
+    color: #927d69;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #c8b8a6;
+    padding: 13px 14px;
+    border-radius: 9px;
+    margin: 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #4b3427;
+    color: #e6bd88;
+}
+
+.sidebar a span {
+    font-size: 19px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #49372a;
+    padding-top: 22px;
+}
+
+.sidebar-note {
+    background: #3b281e;
+    padding: 18px;
+    border-radius: 12px;
+    margin: 15px 4px;
+}
+
+.sidebar-note p {
+    font-family: 'Playfair Display', serif;
+    color: #e6c69f;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.sidebar-note small {
+    display: block;
+    color: #aa9681;
+    margin-top: 10px;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 28px 4%;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.breadcrumb strong {
+    color: var(--brown);
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.date {
+    color: #8a7663;
+    font-size: 13px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    padding: 8px 13px;
+    border-radius: 30px;
+    border: 1px solid var(--border);
+}
+
+.profile-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #ddc29f;
+    display: grid;
+    place-items: center;
+}
+
+.profile strong {
+    font-size: 13px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 310px;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 45px;
+    background:
+        linear-gradient(90deg, rgba(35,22,15,.94), rgba(35,22,15,.55), rgba(35,22,15,.08)),
+        url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1600")
+        center 48%/cover;
+    color: white;
+}
+
+.hero-content {
+    max-width: 520px;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    color: #d6b17f;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 17px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 49px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #e5d7c7;
+    line-height: 1.8;
+    font-size: 14px;
+    max-width: 430px;
+}
+
+.hero-button {
+    display: inline-block;
+    background: var(--gold);
+    color: #26180f;
+    text-decoration: none;
+    padding: 13px 22px;
+    border-radius: 5px;
+    margin-top: 23px;
+    font-weight: 700;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.hero-button:hover {
+    background: #e0bd8f;
+    transform: translateY(-2px);
+}
+
+/* SECTION HEADINGS */
+
+.section {
+    margin-top: 38px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 19px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+}
+
+.section-heading a {
+    text-decoration: none;
+    color: var(--brown-light);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+    transition: .3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px #3b281e12;
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    background: #efe1cd;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+}
+
+.stat-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.stat-caption {
+    font-size: 10px;
+    color: #9a7954;
+}
+
+/* LOWER CONTENT */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 22px;
+    margin-top: 38px;
+}
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.panel-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+/* FEATURED BOOKS */
+
+.book-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.book {
+    min-width: 0;
+}
+
+.book img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #e8d9c6;
+}
+
+.book h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    margin-top: 11px;
+}
+
+.book p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+/* ACTIVITY */
+
+.activity-item {
+    display: flex;
+    gap: 13px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.activity-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #eee0cd;
+    display: grid;
+    place-items: center;
+}
+
+.activity-item strong {
+    font-size: 13px;
+}
+
+.activity-item p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* BOTTOM BANNER */
+
+.bottom-banner {
+    margin-top: 30px;
+    background: #e9dac5;
+    padding: 27px 30px;
+    border-radius: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.bottom-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.bottom-banner p {
+    font-size: 12px;
+    color: #806c5b;
+    line-height: 1.6;
+}
+
+.bottom-banner a {
+    background: var(--brown);
+    color: white;
+    padding: 13px 19px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+footer {
+    text-align: center;
+    color: #9a8673;
+    font-size: 11px;
+    padding: 35px 10px 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1050px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 800px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .brand {
+        padding-bottom: 15px;
+    }
+
+    .menu-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .sidebar a {
+        padding: 9px 11px;
+    }
+
+    .main {
+        padding: 22px 5%;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 520px) {
+    .hero {
+        padding: 30px 23px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h3 {
+        font-size: 26px;
+    }
+
+    .book-list {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .book img {
+        height: 150px;
+    }
+
+    .date {
+        display: none;
+    }
+
+    .bottom-banner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">📖</div>
+            <h2>Book Haven</h2>
+        </div>
+
+        <p class="menu-label">Main Menu</p>
+
+        <nav>
+            <a href="dashboard.html" class="active">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="index.html">
+                <span>🏠</span> Home
+            </a>
+
+            <a href="books.html">
+                <span>📚</span> Explore Books
+            </a>
+
+            <a href="authors.html">
+                <span>✍️</span> Authors
+            </a>
+
+            <a href="categories.html">
+                <span>▦</span> Categories
+            </a>
+        </nav>
+
+        <p class="menu-label">Library Services</p>
+
+        <nav>
+            <a href="borrow.html">
+                <span>📥</span> Borrow Books
+            </a>
+
+            <a href="return.html">
+                <span>📤</span> Return Books
+            </a>
+
+            <a href="donate.html">
+                <span>🎁</span> Donate Books
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <p>"Books are a uniquely portable magic."</p>
+                <small>— Stephen King</small>
+            </div>
+
+            <a href="login.html">
+                <span>↪</span> Log Out
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                Book Haven / <strong>Dashboard</strong>
+            </div>
+
+            <div class="top-right">
+                <span class="date" id="todayDate"></span>
+
+                <div class="profile">
+                    <div class="profile-icon">👤</div>
+                    <strong>Library Member</strong>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    THE WORLD OF KNOWLEDGE
+                </div>
+
+                <h1>Every Book Opens a New World.</h1>
+
+                <p>
+                    Welcome to Book Haven. Discover timeless stories,
+                    explore knowledge and find your next favourite book
+                    in our beautiful library collection.
+                </p>
+
+                <a href="books.html" class="hero-button">
+                    EXPLORE COLLECTION →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="section">
+
+            <div class="section-heading">
+                <h2>Library at a Glance</h2>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">📚</div>
+                        <span class="stat-caption">COLLECTION</span>
+                    </div>
+                    <h3>20</h3>
+                    <p>Total Books</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">👥</div>
+                        <span class="stat-caption">COMMUNITY</span>
+                    </div>
+                    <h3>120</h3>
+                    <p>Registered Members</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">📖</div>
+                        <span class="stat-caption">CURRENTLY OUT</span>
+                    </div>
+                    <h3 id="borrowedCount">0</h3>
+                    <p>Borrowed Books</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">↩️</div>
+                        <span class="stat-caption">COMPLETED</span>
+                    </div>
+                    <h3 id="returnedCount">0</h3>
+                    <p>Returned Books</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOOK COLLECTION -->
+
+        <section class="section">
+
+            <div class="section-heading">
+                <h2>Editor's Book Selection</h2>
+                <a href="books.html">View Collection →</a>
+            </div>
+
+            <div class="panel">
+
+                <div class="book-list">
+
+                    <div class="book">
+                        <img
+                            src="https://covers.openlibrary.org/b/isbn/9789690018861-L.jpg"
+                            alt="Peer-e-Kamil book cover"
+                        >
+                        <h3>Peer-e-Kamil</h3>
+                        <p>Umera Ahmed · Urdu Novel</p>
+                    </div>
+
+                    <div class="book">
+                        <img
+                            src="https://covers.openlibrary.org/b/isbn/9786035001106-L.jpg"
+                            alt="The Sealed Nectar book cover"
+                        >
+                        <h3>The Sealed Nectar</h3>
+                        <p>Safieddin Mubarakpuri · Islamic</p>
+                    </div>
+
+                    <div class="book">
+                        <img
+                            src="https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg"
+                            alt="Clean Code book cover"
+                        >
+                        <h3>Clean Code</h3>
+                        <p>Robert C. Martin · IT</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACTIVITY -->
+
+        <section class="section">
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+
+                    <h2 class="panel-title">Recent Library Activity</h2>
+
+                    <div id="activityList">
+                        <p class="empty">
+                            No borrowing activity yet.
+                            Borrow a book to see your latest activity here.
+                        </p>
+                    </div>
+
+                    <a href="borrow.html"
+                       style="display:inline-block;margin-top:18px;color:#795033;text-decoration:none;font-size:13px;font-weight:bold;">
+                        Go to Borrow Books →
+                    </a>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <h2 class="panel-title">Explore Your Library</h2>
+
+                    <div class="activity-item">
+                        <div class="activity-icon">📕</div>
+                        <div>
+                            <strong>Urdu Novels</strong>
+                            <p>Discover beautiful Urdu literature.</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon">🕌</div>
+                        <div>
+                            <strong>Islamic Collection</strong>
+                            <p>Explore Islamic knowledge and history.</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon">💻</div>
+                        <div>
+                            <strong>IT & Computer Science</strong>
+                            <p>Learn programming and technology.</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon">🏛️</div>
+                        <div>
+                            <strong>History & Geography</strong>
+                            <p>Travel through time and places.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM BANNER -->
+
+        <section class="bottom-banner">
+
+            <div>
+                <h2>Your Next Chapter Starts Here.</h2>
+                <p>There is always another story waiting to be discovered.</p>
+            </div>
+
+            <a href="books.html">DISCOVER BOOKS →</a>
+
+        </section>
+
+
+        <footer>
+            © 2026 Book Haven Library · A Little Place for Big Ideas
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+// Display current date
+
+const date = new Date();
+
+document.getElementById("todayDate").textContent =
+    date.toLocaleDateString("en-PK", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+
+// Read borrowing records from browser storage
+
+const records =
+    JSON.parse(localStorage.getItem("bookHavenBorrowRecords")) || [];
+
+document.getElementById("borrowedCount").textContent = records.length;
+
+
+// Show recent activity
+
+const activityList = document.getElementById("activityList");
+
+if (records.length > 0) {
+
+    activityList.innerHTML = "";
+
+    records.slice(-5).reverse().forEach(record => {
+
+        const item = document.createElement("div");
+        item.className = "activity-item";
+
+        const icon = document.createElement("div");
+        icon.className = "activity-icon";
+        icon.textContent = "📖";
+
+        const details = document.createElement("div");
+
+        const title = document.createElement("strong");
+        title.textContent = record.member + " borrowed " + record.book;
+
+        const description = document.createElement("p");
+        description.textContent =
+            "Borrowed on " + record.borrowDate +
+            " · Due " + record.dueDate;
+
+        details.appendChild(title);
+        details.appendChild(description);
+
+        item.appendChild(icon);
+        item.appendChild(details);
+
+        activityList.appendChild(item);
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

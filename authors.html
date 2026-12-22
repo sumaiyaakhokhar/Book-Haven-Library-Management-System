@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Authors | Book Haven</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        /* AUTHOR PAGE */
+
+        .authors-hero {
+            min-height: 340px;
+            padding: 90px 8%;
+            text-align: center;
+            background: linear-gradient(135deg, #39251c, #6b4933);
+            color: #f8efe3;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .authors-hero .section-tag {
+            color: #d8b47b;
+            letter-spacing: 4px;
+        }
+
+        .authors-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 6vw, 65px);
+            margin: 20px 0;
+        }
+
+        .authors-hero h1 em {
+            color: #d8b47b;
+        }
+
+        .authors-hero p {
+            max-width: 600px;
+            line-height: 1.8;
+            color: #eadbc9;
+        }
+
+        /* SECTION */
+
+        .authors-section {
+            padding: 80px 8%;
+            background: #f8f3eb;
+        }
+
+        .authors-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .authors-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #432d21;
+            margin-top: 12px;
+        }
+
+        .authors-heading h2 em {
+            color: #a4774f;
+        }
+
+        .authors-heading p {
+            color: #806c5c;
+            margin-top: 12px;
+        }
+
+        /* AUTHOR GRID */
+
+        .authors-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .author-card {
+            background: #fffdf9;
+            border: 1px solid #e7d7c3;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: 0.3s ease;
+            box-shadow: 0 8px 25px rgba(60, 38, 25, 0.06);
+        }
+
+        .author-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(60, 38, 25, 0.14);
+        }
+
+        /* AUTHOR INITIAL DESIGN */
+
+        .author-portrait {
+            height: 210px;
+            background: linear-gradient(135deg, #493023, #9b704d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .author-portrait span {
+            width: 115px;
+            height: 115px;
+            border: 2px solid #d8b47b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f8ead5;
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .author-info {
+            padding: 25px;
+        }
+
+        .author-info .author-type {
+            color: #a4774f;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .author-info h3 {
+            font-family: 'Playfair Display', serif;
+            color: #432d21;
+            font-size: 23px;
+            margin: 12px 0;
+        }
+
+        .author-info p {
+            color: #786657;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .author-info .famous-books {
+            margin-top: 16px;
+            padding-top: 15px;
+            border-top: 1px solid #eadfce;
+        }
+
+        .famous-books strong {
+            color: #543925;
+        }
+
+        .author-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #956b43;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .author-link:hover {
+            color: #493023;
+        }
+
+        /* QUOTE SECTION */
+
+        .author-quote {
+            padding: 75px 10%;
+            text-align: center;
+            background: #493023;
+            color: #f8ead5;
+        }
+
+        .author-quote h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 35px;
+            line-height: 1.5;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .author-quote p {
+            color: #d8b47b;
+            margin-top: 20px;
+            letter-spacing: 3px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .authors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .authors-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .authors-section {
+                padding: 55px 6%;
+            }
+
+            .authors-heading h2 {
+                font-size: 32px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            <span>✦</span> BOOK HAVEN
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="books.html">Explore Books</a>
+            <a href="authors.html" class="active">Authors</a>
+            <a href="categories.html">Categories</a>
+            <a href="index.html#about">About</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="login.html" class="login">Login</a>
+            <a href="signup.html" class="signup">Join Us ↗</a>
+        </div>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="authors-hero">
+
+        <span class="section-tag">THE MINDS BEHIND THE STORIES</span>
+
+        <h1>Meet the <em>Authors.</em></h1>
+
+        <p>
+            Every beautiful book begins with an imaginative mind.
+            Discover the writers, thinkers and storytellers
+            behind the books you love.
+        </p>
+
+    </section>
+
+
+    <!-- AUTHORS COLLECTION -->
+
+    <section class="authors-section">
+
+        <div class="authors-heading">
+
+            <span class="section-tag">OUR WRITERS</span>
+
+            <h2>Words that create <em>worlds.</em></h2>
+
+            <p>
+                Explore our collection of Pakistani and international authors.
+            </p>
+
+        </div>
+
+
+        <div class="authors-grid">
+
+
+            <!-- UMERA AHMED -->
+
+            <article class="author-card">
+
+                <div class="author-portrait">
+                    <span>UA</span>
+                </div>
+
+                <div class="author-info">
+
+                    <span class="author-type">PAKISTANI NOVELIST</span>
+
+                    <h3>Umera Ahmed</h3>
+
+                    <p>
+                        Umera Ahmed is a Pakistani novelist and screenwriter
+                        known for her Urdu fiction and stories exploring
+                        spirituality, society and human emotions.
+                    </p>
+
+                    <div class="famous-books">
+                        <strong>Famous Books:</strong>
+                        <p>Peer-e-Kamil, Aab-e-Hayat, Alif, Amar Bail</p>
+                    </div>
+
+                    <a href="books.html?category=urdu-novels" class="author-link">
+                        Explore Books ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- NIMRA AHMED -->
+
+            <article class="author-card">
+
+                <div class="author-portrait">
+                    <span>NA</span>
+                </div>
+
+                <div class="author-info">
+
+                    <span class="author-type">PAKISTANI NOVELIST</span>
+
+                    <h3>Nimra Ahmed</h3>
+
+                    <p>
+                        Nimra Ahmed is a popular Urdu novelist.
+                        Her stories combine suspense, adventure,
+                        emotions and spiritual themes.
+                    </p>
+
+                    <div class="famous-books">
+                        <strong>Famous Books:</strong>
+                        <p>Namal, Mushaf, Jannat Kay Pattay, Haalim</p>
+                    </div>
+
+                    <a href="books.html?category=urdu-novels" class="author-link">
+                        Explore Books ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- BANO QUDSIA -->
+
+            <article class="author-card">
+
+                <div class="author-portrait">
+                    <span>BQ</span>
+                </div>
+
+                <div class="author-info">
+
+                    <span class="author-type">URDU LITERATURE</span>
+
+                    <h3>Bano Qudsia</h3>
+
+                    <p>
+                        Bano Qudsia was a celebrated Pakistani novelist,
+                        playwright and writer. Her literary work explored
+                        human nature, society and philosophy.
+                    </p>
+
+                    <div class="famous-books">
+                        <strong>Famous Books:</strong>
+                        <p>Raja Gidh, Aik Din, Haasil Ghaat</p>
+                    </div>
+
+                    <a href="books.html?category=urdu-novels" class="author-link">
+                        Explore Books ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- ASHFAQ AHMED -->
+
+            <article class="author-card">
+
+                <div class="author-portrait">
+                    <span>AA</span>
+                </div>
+
+                <div class="author-info">
+
+                    <span class="author-type">PAKISTANI WRITER</span>
+
+                    <h3>Ashfaq Ahmed</h3>
+
+                    <p>
+                        Ashfaq Ahmed was a Pakistani writer, playwright
+                        and broadcaster known for his thoughtful
+                        discussions about life and society.
+                    </p>
+
+                    <div class="famous-books">
+                        <strong>Famous Books:</strong>
+                        <p>Zaviya, Gadariya, Baba Sahiba</p>
+                    </div>
+
+                    <a href="books.html" class="author-link">
+                        Explore Books ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PAULO COELHO -->
+
+            <article class="author-card">
+
+                <div class="author-portrait">
+                    <span>PC</span>
+                </div>
+
+                <div class="author-info">
+
+                    <span class="author-type">INTERNATIONAL AUTHOR</span>
+
+                    <h3>Paulo Coelho</h3>
+
+                    <p>
+                        Paulo Coelho is a Brazilian author famous for
+                        philosophical storytelling and inspirational
+                        themes in his novels.
+                    </p>
+
+                    <div class="famous-books">
+                        <strong>Famous Books:</strong>
+                        <p>The Alchemist, The Pilgrimage, Brida</p>
+                    </div>
+
+                    <a href="books.html?category=fiction" class="author-link">
+                        Explore Books ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- JAMES CLEAR -->
+
+            <article class="author-card">
+
+                <div class="author-portrait">
+                    <span>JC</span>
+                </div>
+
+                <div class="author-info">
+
+                    <span class="author-type">PERSONAL DEVELOPMENT</span>
+
+                    <h3>James Clear</h3>
+
+                    <p>
+                        James Clear is a writer focused on habits,
+                        decision-making and continuous improvement.
+                    </p>
+
+                    <div class="famous-books">
+                        <strong>Famous Books:</strong>
+                        <p>Atomic Habits, The Atomic Habits Workbook</p>
+                    </div>
+
+                    <a href="books.html?category=fiction" class="author-link">
+                        Explore Books ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- ROBERT C MARTIN -->
+
+            <article class="author-card">
+
+                <div class="author-portrait">
+                    <span>RM</span>
+                </div>
+
+                <div class="author-info">
+
+                    <span class="author-type">SOFTWARE ENGINEERING</span>
+
+                    <h3>Robert C. Martin</h3>
+
+                    <p>
+                        Robert C. Martin, also known as Uncle Bob,
+                        is a software engineer and author known
+                        for writing about clean code and software design.
+                    </p>
+
+                    <div class="famous-books">
+                        <strong>Famous Books:</strong>
+                        <p>Clean Code, Clean Architecture</p>
+                    </div>
+
+                    <a href="books.html?category=computer-science" class="author-link">
+                        Explore Books ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- MARJIN HAVERBEKE -->
+
+            <article class="author-card">
+
+                <div class="author-portrait">
+                    <span>MH</span>
+                </div>
+
+                <div class="author-info">
+
+                    <span class="author-type">PROGRAMMING</span>
+
+                    <h3>Marijn Haverbeke</h3>
+
+                    <p>
+                        Marijn Haverbeke is a programmer and writer
+                        known for creating educational material
+                        about JavaScript programming.
+                    </p>
+
+                    <div class="famous-books">
+                        <strong>Famous Books:</strong>
+                        <p>Eloquent JavaScript</p>
+                    </div>
+
+                    <a href="books.html?category=computer-science" class="author-link">
+                        Explore Books ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- JAMES F KUROSE -->
+
+            <article class="author-card">
+
+                <div class="author-portrait">
+                    <span>JK</span>
+                </div>
+
+                <div class="author-info">
+
+                    <span class="author-type">INFORMATION TECHNOLOGY</span>
+
+                    <h3>James F. Kurose</h3>
+
+                    <p>
+                        James Kurose is a computer science educator
+                        and co-author of an influential textbook
+                        about computer networking.
+                    </p>
+
+                    <div class="famous-books">
+                        <strong>Famous Books:</strong>
+                        <p>Computer Networking: A Top-Down Approach</p>
+                    </div>
+
+                    <a href="books.html?category=it" class="author-link">
+                        Explore Books ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- QUOTE SECTION -->
+
+    <section class="author-quote">
+
+        <h2>
+            "A reader lives a thousand lives before he dies.
+            The man who never reads lives only one."
+        </h2>
+
+        <p>THE WORLD OF BOOK HAVEN</p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-top">
+
+            <div>
+
+                <a href="index.html" class="logo">
+                    ✦ BOOK HAVEN
+                </a>
+
+                <p>
+                    A little world made of stories and knowledge.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="index.html">Home</a>
+                <a href="books.html">Books</a>
+                <a href="authors.html">Authors</a>
+                <a href="signup.html">Join Us</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>© 2026 Book Haven. All Rights Reserved.</p>
+
+            <p>Made for the love of books ♡</p>
+
+        </div>
+
+    </footer>
+
+
+</body>
+</html>

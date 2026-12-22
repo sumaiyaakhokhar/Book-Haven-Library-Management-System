@@ -1,0 +1,626 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate Books | Book Haven</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --brown: #302017;
+    --dark: #21150f;
+    --caramel: #b88958;
+    --gold: #d4b17c;
+    --cream: #f8f2e9;
+    --white: #fffdf9;
+    --text: #49372b;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+/* NAVBAR */
+nav {
+    background: var(--dark);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
+nav ul a {
+    color: #eee2d4;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav ul a:hover,
+nav ul a.active {
+    color: var(--gold);
+}
+
+/* HERO */
+.hero {
+    min-height: 390px;
+    background:
+    linear-gradient(90deg, rgba(31,20,14,.92), rgba(31,20,14,.45)),
+    url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 70px 9%;
+}
+
+.hero-content {
+    max-width: 650px;
+    color: white;
+}
+
+.tag {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.hero p {
+    color: #e8ddd1;
+    line-height: 1.8;
+    max-width: 550px;
+    font-size: 15px;
+}
+
+/* MAIN */
+.container {
+    width: 86%;
+    max-width: 1200px;
+    margin: 75px auto;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading span {
+    color: var(--caramel);
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 39px;
+    color: var(--brown);
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #806e60;
+    font-size: 14px;
+}
+
+/* CONTENT GRID */
+.donation-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 35px;
+    align-items: start;
+}
+
+/* FORM */
+.form-card {
+    background: var(--white);
+    padding: 38px;
+    border: 1px solid #eadbc9;
+    box-shadow: 0 15px 45px rgba(58,37,23,.07);
+}
+
+.form-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--brown);
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.form-card .subtitle {
+    color: #8c7968;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5b4535;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e5d8c9;
+    background: #fcf9f4;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--brown);
+    outline: none;
+    transition: .3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--caramel);
+    box-shadow: 0 0 0 3px rgba(184,137,88,.12);
+}
+
+.form-group textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.submit-btn {
+    width: 100%;
+    border: none;
+    padding: 16px;
+    background: var(--brown);
+    color: var(--gold);
+    font-family: inherit;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.submit-btn:hover {
+    background: var(--caramel);
+    color: white;
+}
+
+/* SIDE PANEL */
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.quote-card {
+    background: var(--brown);
+    color: var(--cream);
+    padding: 35px;
+    min-height: 230px;
+    position: relative;
+    overflow: hidden;
+}
+
+.quote-card::after {
+    content: "❝";
+    position: absolute;
+    right: 20px;
+    bottom: -45px;
+    font-family: Georgia, serif;
+    font-size: 180px;
+    color: rgba(255,255,255,.06);
+}
+
+.quote-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.quote-card p {
+    color: #e5d8c9;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.benefit-card {
+    background: #eee2d2;
+    padding: 28px;
+    border-left: 4px solid var(--caramel);
+}
+
+.benefit-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: var(--brown);
+    margin-bottom: 18px;
+}
+
+.benefit {
+    display: flex;
+    gap: 13px;
+    margin: 16px 0;
+    align-items: flex-start;
+}
+
+.benefit-icon {
+    width: 35px;
+    height: 35px;
+    background: var(--brown);
+    color: var(--gold);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.benefit p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #705b49;
+}
+
+.benefit strong {
+    display: block;
+    color: var(--brown);
+    margin-bottom: 3px;
+}
+
+/* PROCESS */
+.process {
+    margin-top: 85px;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.process-card {
+    background: var(--white);
+    border: 1px solid #eadbc9;
+    padding: 30px;
+    text-align: center;
+}
+
+.process-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 37px;
+    color: var(--caramel);
+}
+
+.process-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--brown);
+    margin: 10px 0;
+    font-size: 21px;
+}
+
+.process-card p {
+    color: #806e60;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+footer {
+    background: var(--dark);
+    color: #cbb9a6;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 80px;
+    font-size: 12px;
+}
+
+footer strong {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .donation-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    nav {
+        justify-content: center;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .container {
+        width: 92%;
+        margin: 50px auto;
+    }
+
+    .form-card {
+        padding: 23px;
+    }
+
+    .form-row,
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 31px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html" class="logo">Book Haven.</a>
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="authors.html">Authors</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="borrow.html">Borrow</a></li>
+        <li><a href="return.html">Return</a></li>
+        <li><a href="donate.html" class="active">Donate</a></li>
+    </ul>
+</nav>
+
+<header class="hero">
+    <div class="hero-content">
+        <span class="tag">Share Knowledge • Spread Stories</span>
+        <h1>Give Books.<br>Give New Beginnings.</h1>
+        <p>
+            Every book deserves to be read. Donate your books to Book Haven
+            and help create a community where knowledge, imagination and
+            stories are shared with everyone.
+        </p>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="section-heading">
+        <span>A Small Gift, A Big Difference</span>
+        <h2>Donate a Book</h2>
+        <p>Fill in the details below to submit your book donation request.</p>
+    </div>
+
+    <div class="donation-grid">
+
+        <section class="form-card">
+            <h3>Donation Details</h3>
+            <p class="subtitle">Tell us a little about yourself and the book you wish to donate.</p>
+
+            <form id="donationForm">
+
+                <div class="form-group">
+                    <label for="donorName">Full Name *</label>
+                    <input type="text" id="donorName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" placeholder="example@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" placeholder="03XXXXXXXXX" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookTitle">Book Title *</label>
+                    <input type="text" id="bookTitle" placeholder="Enter the book title" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="author">Author Name</label>
+                        <input type="text" id="author" placeholder="Author's name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Book Category *</label>
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option>Urdu Novels</option>
+                            <option>Islamic Books</option>
+                            <option>Computer Science</option>
+                            <option>Information Technology</option>
+                            <option>History</option>
+                            <option>Geography</option>
+                            <option>English Literature</option>
+                            <option>Fiction</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="condition">Book Condition *</label>
+                        <select id="condition" required>
+                            <option value="">Select condition</option>
+                            <option>Like New</option>
+                            <option>Good</option>
+                            <option>Acceptable</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Number of Copies *</label>
+                        <input type="number" id="quantity" min="1" max="100" value="1" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Additional Information</label>
+                    <textarea id="message" placeholder="Write any additional details about your donation..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">SUBMIT DONATION REQUEST →</button>
+
+            </form>
+        </section>
+
+        <aside class="side-panel">
+
+            <div class="quote-card">
+                <h3>Let Your Books Travel Further.</h3>
+                <p>
+                    A book sitting on a shelf can become someone's favourite
+                    story, a student's learning resource, or the beginning
+                    of a new dream.
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <h3>Why Donate to Book Haven?</h3>
+
+                <div class="benefit">
+                    <div class="benefit-icon">✦</div>
+                    <p><strong>Share Knowledge</strong>Give others access to books and learning resources.</p>
+                </div>
+
+                <div class="benefit">
+                    <div class="benefit-icon">♡</div>
+                    <p><strong>Support Readers</strong>Help students and readers discover new books.</p>
+                </div>
+
+                <div class="benefit">
+                    <div class="benefit-icon">✧</div>
+                    <p><strong>Give Books a Second Life</strong>Let good books be enjoyed by more people.</p>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <section class="process">
+        <div class="section-heading">
+            <span>Simple & Meaningful</span>
+            <h2>How Donation Works</h2>
+            <p>Three simple steps to share the joy of reading.</p>
+        </div>
+
+        <div class="process-grid">
+
+            <div class="process-card">
+                <div class="process-number">01</div>
+                <h3>Submit Details</h3>
+                <p>Complete the donation form with your contact and book information.</p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-number">02</div>
+                <h3>Review Request</h3>
+                <p>The library team reviews the book details and donation request.</p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-number">03</div>
+                <h3>Share Your Book</h3>
+                <p>Arrange the book handover after the library confirms your request.</p>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <strong>Book Haven.</strong>
+    <p>Where every book finds a new reader.</p>
+    <p style="margin-top:10px;">© 2026 Book Haven Library Management System</p>
+</footer>
+
+<script>
+document.getElementById("donationForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const donation = {
+        donorName: document.getElementById("donorName").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        bookTitle: document.getElementById("bookTitle").value.trim(),
+        author: document.getElementById("author").value.trim(),
+        category: document.getElementById("category").value,
+        condition: document.getElementById("condition").value,
+        quantity: document.getElementById("quantity").value,
+        message: document.getElementById("message").value.trim(),
+        date: new Date().toLocaleDateString(),
+        status: "Pending"
+    };
+
+    const donations = JSON.parse(localStorage.getItem("bookHavenDonations")) || [];
+    donations.push(donation);
+
+    localStorage.setItem("bookHavenDonations", JSON.stringify(donations));
+
+    alert("Thank you! Your donation request has been submitted successfully.");
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
+```
